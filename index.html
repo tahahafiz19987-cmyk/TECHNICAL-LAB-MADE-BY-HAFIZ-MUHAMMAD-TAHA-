@@ -1,0 +1,514 @@
+<!-- FINAL TECHNICAL LAB - DEVELOPED BY HAFIZ MUHAMMAD TAHA -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Technical Lab</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#050816;
+color:white;
+overflow-x:hidden;
+}
+
+/* Background Glow */
+
+body::before{
+content:'';
+position:fixed;
+width:600px;
+height:600px;
+background:#00f7ff;
+filter:blur(180px);
+opacity:0.12;
+top:-200px;
+left:-150px;
+z-index:-1;
+}
+
+body::after{
+content:'';
+position:fixed;
+width:500px;
+height:500px;
+background:#ff00ff;
+filter:blur(180px);
+opacity:0.12;
+bottom:-200px;
+right:-150px;
+z-index:-1;
+}
+
+/* Header */
+
+header{
+padding:40px 20px;
+text-align:center;
+}
+
+header h1{
+font-size:60px;
+font-weight:700;
+background:linear-gradient(90deg,#00f7ff,#ff00ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+text-shadow:0 0 25px rgba(0,247,255,0.4);
+}
+
+header p{
+margin-top:15px;
+font-size:18px;
+color:#cfcfcf;
+}
+
+/* Buttons */
+
+.levels{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:20px;
+margin-top:35px;
+}
+
+.level-btn{
+padding:15px 35px;
+border:none;
+border-radius:15px;
+background:rgba(255,255,255,0.06);
+color:white;
+font-size:18px;
+font-weight:600;
+cursor:pointer;
+transition:0.4s;
+backdrop-filter:blur(10px);
+box-shadow:0 0 20px rgba(0,255,255,0.15);
+}
+
+.level-btn:hover{
+transform:translateY(-5px) scale(1.05);
+background:linear-gradient(90deg,#00f7ff,#ff00ff);
+}
+
+/* Search */
+
+.search-box{
+text-align:center;
+margin-top:30px;
+}
+
+.search-box input{
+width:85%;
+max-width:650px;
+padding:15px;
+border:none;
+outline:none;
+border-radius:15px;
+background:#10172f;
+color:white;
+font-size:16px;
+box-shadow:0 0 20px rgba(0,255,255,0.15);
+}
+
+/* Content */
+
+.content{
+padding:50px 30px;
+display:none;
+}
+
+.active{
+display:block;
+}
+
+.content h2{
+text-align:center;
+font-size:40px;
+margin-bottom:35px;
+background:linear-gradient(90deg,#00f7ff,#ff00ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+/* Cards */
+
+.fields{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+padding:25px;
+border-radius:22px;
+backdrop-filter:blur(12px);
+border:1px solid rgba(255,255,255,0.08);
+transition:0.4s;
+box-shadow:0 0 20px rgba(0,255,255,0.08);
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 35px rgba(255,0,255,0.35);
+}
+
+.card h3{
+font-size:24px;
+margin-bottom:12px;
+color:#00f7ff;
+}
+
+.card p{
+font-size:14px;
+line-height:1.7;
+color:#d0d0d0;
+}
+
+/* Buttons */
+
+.download-btn,
+.video-btn,
+.quiz-btn,
+.certi-btn{
+display:inline-block;
+margin-top:12px;
+padding:10px 18px;
+border-radius:12px;
+text-decoration:none;
+color:white;
+font-size:14px;
+background:linear-gradient(90deg,#00f7ff,#ff00ff);
+transition:0.3s;
+}
+
+.download-btn:hover,
+.video-btn:hover,
+.quiz-btn:hover,
+.certi-btn:hover{
+transform:scale(1.05);
+}
+
+/* AI Coach */
+
+.ai-section{
+padding:60px 20px;
+text-align:center;
+}
+
+.ai-box{
+max-width:800px;
+margin:auto;
+background:rgba(255,255,255,0.05);
+padding:35px;
+border-radius:25px;
+backdrop-filter:blur(12px);
+box-shadow:0 0 30px rgba(0,255,255,0.15);
+}
+
+.ai-box h2{
+font-size:38px;
+margin-bottom:20px;
+color:#ff00ff;
+}
+
+.ai-box textarea{
+width:100%;
+height:130px;
+padding:15px;
+border:none;
+outline:none;
+border-radius:15px;
+background:#0b1023;
+color:white;
+font-size:16px;
+resize:none;
+}
+
+.ai-box button{
+margin-top:20px;
+padding:14px 35px;
+border:none;
+border-radius:15px;
+background:linear-gradient(90deg,#00f7ff,#ff00ff);
+color:white;
+font-size:17px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.ai-box button:hover{
+transform:scale(1.05);
+}
+
+.ai-response{
+margin-top:20px;
+line-height:1.8;
+color:#ddd;
+}
+
+/* Footer */
+
+footer{
+margin-top:60px;
+padding:30px;
+text-align:center;
+background:rgba(255,255,255,0.03);
+border-top:1px solid rgba(255,255,255,0.08);
+}
+
+footer span{
+font-size:24px;
+font-weight:700;
+background:linear-gradient(90deg,#00f7ff,#ff00ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+header h1{
+font-size:42px;
+}
+
+.level-btn{
+width:90%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>TECHNICAL LAB</h1>
+
+<p>Learn Top Computer Skills Free From Beginner To Pro</p>
+
+<div class="levels">
+
+<button class="level-btn" onclick="showSection('beginner')">Beginner</button>
+
+<button class="level-btn" onclick="showSection('advanced')">Advanced</button>
+
+<button class="level-btn" onclick="showSection('pro')">Pro</button>
+
+</div>
+
+<div class="search-box">
+
+<input type="text" placeholder="Search Any Field Like AI, Cyber Security, Web Development...">
+
+</div>
+
+</header>
+
+<!-- Beginner -->
+
+<section id="beginner" class="content active">
+
+<h2>Beginner Level</h2>
+
+<div class="fields">
+
+<div class="card">
+<h3>Cyber Security</h3>
+<p>Learn ethical hacking, online protection and cyber safety basics.</p>
+<a href="#" class="download-btn">Download Notes</a>
+<a href="#" class="video-btn">Video Tutorials</a>
+<a href="#" class="quiz-btn">Start Quiz</a>
+</div>
+
+<div class="card">
+<h3>Networking</h3>
+<p>Learn routers, internet systems and networking fundamentals.</p>
+<a href="#" class="download-btn">Download Notes</a>
+<a href="#" class="video-btn">Video Tutorials</a>
+<a href="#" class="quiz-btn">Start Quiz</a>
+</div>
+
+<div class="card">
+<h3>Web Development</h3>
+<p>Learn HTML, CSS and JavaScript from beginner level.</p>
+<a href="#" class="download-btn">Download Notes</a>
+<a href="#" class="video-btn">Video Tutorials</a>
+<a href="#" class="quiz-btn">Start Quiz</a>
+</div>
+
+<div class="card">
+<h3>Python Programming</h3>
+<p>Learn Python coding and automation basics.</p>
+<a href="#" class="download-btn">Download Notes</a>
+<a href="#" class="video-btn">Video Tutorials</a>
+<a href="#" class="quiz-btn">Start Quiz</a>
+</div>
+
+<div class="card">
+<h3>AI & Machine Learning</h3>
+<p>Introduction to Artificial Intelligence and Machine Learning.</p>
+<a href="#" class="download-btn">Download Notes</a>
+<a href="#" class="video-btn">Video Tutorials</a>
+<a href="#" class="quiz-btn">Start Quiz</a>
+</div>
+
+<div class="card">
+<h3>Cloud Computing</h3>
+<p>Understand cloud systems and hosting technologies.</p>
+<a href="#" class="download-btn">Download Notes</a>
+<a href="#" class="video-btn">Video Tutorials</a>
+<a href="#" class="quiz-btn">Start Quiz</a>
+</div>
+
+</div>
+
+</section>
+
+<!-- Advanced -->
+
+<section id="advanced" class="content">
+
+<h2>Advanced Level</h2>
+
+<div class="fields">
+
+<div class="card">
+<h3>Advanced Cyber Security</h3>
+<p>Learn penetration testing and advanced protection systems.</p>
+<a href="#" class="download-btn">Download Notes</a>
+<a href="#" class="video-btn">Advanced Videos</a>
+<a href="#" class="certi-btn">Get Certificate</a>
+</div>
+
+<div class="card">
+<h3>Full Stack Development</h3>
+<p>Frontend + Backend complete web development course.</p>
+<a href="#" class="download-btn">Download Notes</a>
+<a href="#" class="video-btn">Advanced Videos</a>
+<a href="#" class="certi-btn">Get Certificate</a>
+</div>
+
+<div class="card">
+<h3>Deep Learning</h3>
+<p>Advanced AI models and neural networks learning.</p>
+<a href="#" class="download-btn">Download Notes</a>
+<a href="#" class="video-btn">Advanced Videos</a>
+<a href="#" class="certi-btn">Get Certificate</a>
+</div>
+
+</div>
+
+</section>
+
+<!-- Pro -->
+
+<section id="pro" class="content">
+
+<h2>Professional Level</h2>
+
+<div class="fields">
+
+<div class="card">
+<h3>AI Engineering</h3>
+<p>Build professional AI systems and AI Agents.</p>
+<a href="#" class="download-btn">Download Notes</a>
+<a href="#" class="video-btn">Pro Tutorials</a>
+<a href="#" class="certi-btn">Get Certificate</a>
+</div>
+
+<div class="card">
+<h3>Software Engineering</h3>
+<p>Professional software architecture and deployment systems.</p>
+<a href="#" class="download-btn">Download Notes</a>
+<a href="#" class="video-btn">Pro Tutorials</a>
+<a href="#" class="certi-btn">Get Certificate</a>
+</div>
+
+<div class="card">
+<h3>DevOps Engineering</h3>
+<p>CI/CD pipelines and automation systems learning.</p>
+<a href="#" class="download-btn">Download Notes</a>
+<a href="#" class="video-btn">Pro Tutorials</a>
+<a href="#" class="certi-btn">Get Certificate</a>
+</div>
+
+</div>
+
+</section>
+
+<!-- AI Coach -->
+
+<section class="ai-section">
+
+<div class="ai-box">
+
+<h2>AI Coach</h2>
+
+<textarea id="question" placeholder="Ask Any Question About Computer Fields..."></textarea>
+
+<button onclick="askAI()">Ask AI Coach</button>
+
+<div class="ai-response" id="response"></div>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>Developed By <span>Hafiz Muhammad Taha</span></p>
+
+</footer>
+
+<script>
+
+function showSection(sectionId){
+
+document.querySelectorAll('.content').forEach(section=>{
+section.classList.remove('active');
+});
+
+document.getElementById(sectionId).classList.add('active');
+
+}
+
+function askAI(){
+
+let question=document.getElementById('question').value;
+
+let response=document.getElementById('response');
+
+if(question===''){
+
+response.innerHTML='Please Ask A Question First';
+
+return;
+
+}
+
+response.innerHTML='AI Coach: Start from Beginner level, practice daily, watch tutorials, solve quizzes and download notes for offline learning.';
+
+}
+
+</script>
+
+</body>
+</html>
